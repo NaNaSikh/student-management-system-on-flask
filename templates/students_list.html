@@ -1,0 +1,44 @@
+<h2>Students List</h2>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>Major</th>
+    <th>Grades</th>
+    <th>Details</th>
+  </tr>
+
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.first_name }} {{ s.last_name }}</td>
+    <td>{{ s.major }}</td>
+    <td>
+      {% for subject, score in s.grades.items() %}
+        {{ subject|capitalize }}: {{ score }} <br>
+      {% endfor %}
+    </td>
+    <td>
+      <a href="/student/{{ s.id }}">View</a>
+    </td>
+
+    <td>
+        <a href="#" onclick="deleteStudent({{ s.id }})">Delete</a>
+    </td>
+      <td>
+        <a href="/student/updateform/{{ s.id }}" >Edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<script>
+function deleteStudent(id) {
+    fetch(`/student/delete/${id}`, {
+        method: "DELETE"
+    })
+    .then(() => location.reload());
+}
+
+</script>

@@ -1,0 +1,11 @@
+<h2>Students List</h2>
+
+<ul>
+{% for s in students %}
+  <li>
+    <a href="/student/{{ s['id'] }}">
+      {{ s['name'] }} {{ s['last_name'] }}
+    </a>
+  </li>
+{% endfor %}
+</ul>

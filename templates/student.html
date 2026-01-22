@@ -1,0 +1,13 @@
+<h2>Student Details</h2>
+
+<p>Name: {{ student['first_name'] }}</p>
+<p>Last Name: {{ student['last_name'] }}</p>
+<p>Date of Birth: {{ student['date_of_birth'] }}</p>
+<p>Major: {{ student['major'] }}</p>
+<p>Personal Number: {{ student['personal_number'] }}</p>
+<h3>Grades</h3>
+<ul>
+  {% for subject, score in grades.items() %}
+    <li>{{ subject|capitalize }} : {{ score }}</li>
+  {% endfor %}
+</ul>
